@@ -12,11 +12,14 @@ public class linkedList {
     }   
     public static Node head;
     public static Node tail;
+    public static int size;
 
     public void addFirst(int data){
         Node newNode = new Node(data);
+         size++;
         if(head == null){
             head = tail = newNode;
+           
             return ;
         }
         newNode.next = head; // current node wale head hai so we assign it to newNode.next wala pointer
@@ -25,6 +28,7 @@ public class linkedList {
     }
     public void addLast(int data){
         Node newNode = new Node(data);
+         size++;
         if(tail == null){
             head = tail =newNode;
             return ;
@@ -42,16 +46,124 @@ public class linkedList {
         }
         System.out.println("null");
     }
+
+    int i =0;
+    public void addNode(int n,int data){
+        if(n == 0 ){
+            addFirst(data);
+            return ;
+        }
+        Node newNode= new Node(data);
+         size++;
+        Node temp =head;
+        while(i<n-1){
+            temp = temp.next;
+            i++;
+        }
+        //when i = n-1 this is prev
+        newNode.next = temp.next;
+        temp.next = newNode;
+
+    }
+    public int removeFirst(){
+        if(size==0){
+            System.out.print("LL is empty");
+            return Integer.MIN_VALUE;
+        }else if(size == 1){
+            int val = head.data;
+            head = tail = null;
+            size--;
+            return val;
+        }
+        int val = head.data;
+        head = head.next;
+        size--;
+        return val;
+    }
+    
+    // remove last
+    public int removeLast(){
+         if(size==0){
+            System.out.print("LL is empty");
+            return Integer.MIN_VALUE;
+        }else if(size == 1){
+            int val = head.data;
+            head = tail = null;
+            size--;
+            return val;
+        }
+        Node prev = head;
+        for(int i = 0;i<size-2;i++){
+            prev = prev.next;
+        }
+        // we get exact prev of tail
+        int val = prev.next.data;
+        prev.next =null;
+        size--;
+        return val;
+    }
+    // iterative search
+    public int searchKey(int x){
+       
+        Node temp = head;
+        int i= 0;
+
+        while(temp!= null){
+            if(temp.data == x){
+                return i;
+            }
+            temp = temp.next;
+            i++;
+        }
+        return -1;
+    }
+
+    //recursive search
+    public int helper(Node head, int key){//O(N)
+        if(head == null){
+            return -1;
+        }
+        if(head.data == key){
+            return 0;
+        }
+        int idx = helper(head.next, key);
+        if(idx == -1){
+            return -1;
+        }
+        return idx +1;
+    }
+
+    public int recursiveSearch(int key){
+        return helper(head, key);
+    }
+
+    //reverse the linked list
+    public void reverse(){
+        Node next;
+        Node prev =null;
+        Node curr=tail = head;
+        while(curr != null){
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        head = prev;
+    }
+
+
     public static void main(String agrs[]){
         linkedList l1 = new linkedList();
-        l1.print();
-        l1.addFirst(1);
-        l1.print();
         l1.addFirst(2);
-        l1.print();
+        l1.addFirst(1);
         l1.addLast(3);
-        l1.print();
         l1.addLast(4);
+        l1.addNode(4, 50);
+        // l1.removeFirst();
+        // l1.removeLast();
         l1.print();
+        l1.reverse();
+        l1.print();
+        
     } 
 }
