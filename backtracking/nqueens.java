@@ -12,7 +12,7 @@ public static boolean isSafe(char board[][],int row,int col){
             return false;
         }
     }
-    //diag rigth
+    //diag right
     for(int i=row-1,j =col+1;i>=0 && j<board.length;i--,j++){
         if(board[i][j] == 'Q'){
             return false;
