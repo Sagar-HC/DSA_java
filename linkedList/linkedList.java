@@ -151,6 +151,36 @@ public class linkedList {
         head = prev;
     }
 
+    public void removeNthFromEnd(int n){
+        Node temp = head;
+        int i = 1;
+
+        int sz = 0;
+        while(temp != null){
+            temp = temp.next;
+            sz++;
+        }
+        if(sz == 0){
+            System.out.println("faah");
+            return ;
+        }
+
+        // we have to find prev which is size -n;
+        //head case
+        if(n == sz){
+            head = head.next;
+            return;
+        }
+        int p = size -n;
+        Node prev = head;
+        while( i != p){
+            prev = prev.next;
+            i++;
+        }
+        prev.next = prev.next.next;
+
+    }
+
 
     public static void main(String agrs[]){
         linkedList l1 = new linkedList();
@@ -161,8 +191,9 @@ public class linkedList {
         l1.addNode(4, 50);
         // l1.removeFirst();
         // l1.removeLast();
-        l1.print();
-        l1.reverse();
+        // l1.reverse();
+         l1.print();
+        l1.removeNthFromEnd(2);
         l1.print();
         
     } 
