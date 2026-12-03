@@ -180,20 +180,68 @@ public class linkedList {
         prev.next = prev.next.next;
 
     }
+    // find the mid node for the linkedlist
+    public Node findMid(Node head){
+        Node slow = head;
+        Node fast = head;
 
+        while(fast!= null && fast.next != null){
+            slow = slow.next;//+1
+            fast = fast.next.next;//+2
+        }
+        return slow;
+
+    }
+
+    // checkPalindrome
+    public boolean checkPalindrome(){
+        if(head == null || head.next == null){
+            return true;
+        }
+        //step 1 get mid
+        Node midNode = findMid(head);
+
+        //step 2 reverse 2nd half of the ll
+        Node prev = null;
+        Node curr = midNode;
+        Node next;
+
+        while(curr != null){
+            next  = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        Node rightHead = prev;//right half head after reversal , which is last elment of the reversed ll; 
+        Node left = head;
+
+        //3rd step check palindrome
+
+        while(rightHead != null){
+            if(left.data != rightHead.data){
+                return false;
+            }
+            rightHead = rightHead.next;
+            left = left.next;
+        }
+            return true;
+    }
 
     public static void main(String agrs[]){
         linkedList l1 = new linkedList();
         l1.addFirst(2);
         l1.addFirst(1);
-        l1.addLast(3);
-        l1.addLast(4);
-        l1.addNode(4, 50);
+        // l1.addLast(3);
+        // l1.addLast(2);
+        l1.addLast(1);
         // l1.removeFirst();
         // l1.removeLast();
         // l1.reverse();
          l1.print();
-        l1.removeNthFromEnd(2);
+       
+        System.out.println(l1.checkPalindrome());
+        
         l1.print();
         
     } 
