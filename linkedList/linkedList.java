@@ -228,21 +228,36 @@ public class linkedList {
             return true;
     }
 
+    public static boolean isCyclic(){
+        Node slow = head;
+        Node fast = head;
+        while(fast.next!=null && fast !=null){
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow.data == fast.data){
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void main(String agrs[]){
-        linkedList l1 = new linkedList();
-        l1.addFirst(2);
-        l1.addFirst(1);
+        // linkedList l1 = new linkedList();
+        // l1.addFirst(2);
+        // l1.addFirst(1);
         // l1.addLast(3);
         // l1.addLast(2);
-        l1.addLast(1);
+        // l1.addLast(1);
         // l1.removeFirst();
         // l1.removeLast();
         // l1.reverse();
-         l1.print();
+
+         head = new Node(1);
+         head.next = new Node(2);
+         head.next.next = new Node(3);
+         //head.next.next.next = head;
        
-        System.out.println(l1.checkPalindrome());
-        
-        l1.print();
+        System.out.println(isCyclic());
         
     } 
 }
