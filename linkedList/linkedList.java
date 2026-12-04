@@ -241,6 +241,35 @@ public class linkedList {
         return false;
     }
 
+    public static void removeCycle(){
+       //find cycle
+        Node slow = head;
+        Node fast = head;
+        boolean cycle = false;
+        while(fast.next!=null && fast !=null){
+            slow = slow.next;
+            fast = fast.next.next;
+            if(slow == fast){
+                cycle = true;
+                break;
+            }}
+
+        if(!cycle){
+            return ;
+        }
+
+        Node prev = null;
+       //find meeting point 
+            slow = head;
+            while(slow!=fast){
+                prev = fast;
+                slow = slow.next;
+                fast = fast.next;
+            }//fast is our meeting point so 
+
+       //point it to null
+       prev.next = null;
+    }
     public static void main(String agrs[]){
         // linkedList l1 = new linkedList();
         // l1.addFirst(2);
@@ -253,11 +282,15 @@ public class linkedList {
         // l1.reverse();
 
          head = new Node(1);
-         head.next = new Node(2);
+         Node temp  = new Node(2);
+         head.next = temp;
          head.next.next = new Node(3);
-         //head.next.next.next = head;
-       
-        System.out.println(isCyclic());
+        
+        head.next.next.next= temp;
+        
+         System.out.println(isCyclic());
+         removeCycle();
+         System.out.println(isCyclic());
         
     } 
 }
