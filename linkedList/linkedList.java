@@ -141,7 +141,7 @@ public class linkedList {
     public void reverse(){
         Node next;
         Node prev =null;
-        Node curr=tail = head;
+        Node curr= head;
         while(curr != null){
             next = curr.next;
             curr.next = prev;
@@ -271,26 +271,27 @@ public class linkedList {
        prev.next = null;
     }
     public static void main(String agrs[]){
-        // linkedList l1 = new linkedList();
-        // l1.addFirst(2);
-        // l1.addFirst(1);
-        // l1.addLast(3);
-        // l1.addLast(2);
-        // l1.addLast(1);
-        // l1.removeFirst();
-        // l1.removeLast();
-        // l1.reverse();
+        linkedList l1 = new linkedList();
+        l1.addFirst(2);
+        l1.addFirst(1);
+        l1.addLast(3);
+        l1.addLast(2);
+        l1.addLast(9);
+        l1.print();
+        l1.reverse();
+        l1.print();
+        
 
-         head = new Node(1);
-         Node temp  = new Node(2);
-         head.next = temp;
-         head.next.next = new Node(3);
+        //  head = new Node(1);
+        //  Node temp  = new Node(2);
+        //  head.next = temp;
+        //  head.next.next = new Node(3);
         
-        head.next.next.next= temp;
+        // head.next.next.next= temp;
         
-         System.out.println(isCyclic());
-         removeCycle();
-         System.out.println(isCyclic());
+        //  System.out.println(isCyclic());
+        //  removeCycle();
+        //  System.out.println(isCyclic());
         
     } 
 }
