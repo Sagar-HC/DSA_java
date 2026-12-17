@@ -7,6 +7,7 @@ public class ll {
         LinkedList<Integer> ll = new LinkedList<>();
         ll.addFirst(2);
         ll.addLast(1);
+        // linked list started here
         System.out.println(ll);
     }
     
