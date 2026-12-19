@@ -9,7 +9,7 @@ public class ll {
         ll.addLast(1);
         // linked list started here
         System.out.println(ll);
-    }
+    }     
     
           
 
