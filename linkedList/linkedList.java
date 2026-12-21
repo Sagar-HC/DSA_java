@@ -270,6 +270,39 @@ public class linkedList {
        //point it to null
        prev.next = null;
     }
+
+    private Node getMid(Node head){
+        Node fast = head;
+        Node slow = head.next; // here the slow is at head.next 
+        // just because to be able to get the precise mid node even if the ll is even or odd
+
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+
+        }
+
+        return slow;
+
+    }
+    // merge sort using linked list
+    public Node mergeSort(Node head){
+        if(head != null && head.next != null ){
+            return head;
+        }
+        // find mid
+        Node mid = getMid(head);
+        //left and right 
+        Node rightHead = mid.next;
+        mid.next = null; 
+        Node newLeft = mergeSort(head);
+        Node newRight = mergeSort(rightHead);
+
+        
+        // merge
+
+    }
     public static void main(String agrs[]){
         linkedList l1 = new linkedList();
         l1.addFirst(2);
