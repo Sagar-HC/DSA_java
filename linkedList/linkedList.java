@@ -297,13 +297,13 @@ public class linkedList {
             if(head1.data < head2.data){
                 temp.next = head1;
                 head1 = head1.next;
-                temp = temp.next;
             }
             else{
                 temp.next = head2;
                 head2 = head2.next;
-                temp = temp.next;
+                
             }
+            temp = temp.next;
         }
 
         while(head1 != null){
@@ -337,6 +337,26 @@ public class linkedList {
         // merge
         return merge(newLeft,newRight);
 
+    }
+
+    //zigzag ll
+
+    public void zigzag(){
+        Node  slow = head;
+        Node fast = head.next;
+
+        while (fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        Node mid = slow;
+
+        //2nd half
+        Node curr = mid.next;
+        mid.next = null;
+        Node prev = null ;
+         
     }
     public static void main(String agrs[]){
 
