@@ -352,23 +352,48 @@ public class linkedList {
 
         Node mid = slow;
 
-        //2nd half
+        //2nd half reversal
         Node curr = mid.next;
         mid.next = null;
         Node prev = null ;
-         
+        Node next;
+
+        //reversal
+        while(curr != null){
+        next = curr.next;
+        curr.next = prev ;
+        prev = curr;
+        curr = next; 
+        }
+        
+        Node left = head;
+        Node right = prev;
+        Node nextR,nextL;
+
+        //alt merging
+        while(left != null && right != null){
+            nextL = left.next;
+            left.next = right;
+            nextR = right.next;
+            right.next = nextL;
+
+            //updates left and right 
+            left = nextL;
+            right = nextR;
+        }         
     }
     public static void main(String agrs[]){
 
         linkedList ll = new linkedList();
-        ll.addFirst(1);
-        ll.addFirst(2);
-        ll.addFirst(3);
-        ll.addFirst(4); 
+        ll.addFirst(6);
         ll.addFirst(5);
+        ll.addFirst(4);
+        ll.addFirst(3);
+        ll.addFirst(2); 
+        ll.addFirst(1);
 
         ll.print();
-        ll.head = ll.mergeSort(ll.head);
+        ll.zigzag();
         ll.print();
 
     } 
