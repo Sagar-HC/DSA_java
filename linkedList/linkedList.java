@@ -342,6 +342,7 @@ public class linkedList {
     //zigzag ll
 
     public void zigzag(){
+        //find mid as mid is the end of the first ll
         Node  slow = head;
         Node fast = head.next;
 
@@ -375,7 +376,7 @@ public class linkedList {
             nextL = left.next;
             left.next = right;
             nextR = right.next;
-            right.next = nextL;
+             right.next = nextL;
 
             //updates left and right 
             left = nextL;
